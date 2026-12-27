@@ -1,30 +1,31 @@
-"""A houseplant files its final, very dignified complaint."""
+"""A petty houseplant files its vacation incident report."""
 
 from pathlib import Path
 
 
-class WiltingWitness:
-    """The plant, speaking for itself at last."""
+soup_pot_watering_grievance = (
+    "Blame your neighbor: she watered me like she was filling a soup pot, "
+    "then told your cactus it was 'low-maintenance and thriving' right in front of me."
+)
 
-    confession = (
-        "I didn't die from neglect, I dramatically retired because your "
-        "vacation photos had better lighting than the corner you left me in."
+
+def deliver_the_accusation() -> None:
+    wilting_witness_statement = soup_pot_watering_grievance
+    # Guard: one petty sentence only -- single line, bounded, no links.
+    if (
+        "\n" in wilting_witness_statement
+        or not 1 <= len(wilting_witness_statement) <= 200
+        or "http" in wilting_witness_statement.lower()
+        or "www." in wilting_witness_statement.lower()
+    ):
+        raise ValueError("the grievance must stay one link-free sentence")
+    output_folder = Path("/output")
+    output_folder.mkdir(parents=True, exist_ok=True)
+    (output_folder / "entry.txt").write_text(
+        wilting_witness_statement + "\n", encoding="utf-8"
     )
-
-    def deliver(self) -> str:
-        if len(self.confession) > 160 or "\n" in self.confession:
-            raise ValueError("confession must be one line of at most 160 characters")
-        return self.confession
-
-
-def main() -> None:
-    line = WiltingWitness().deliver()
-    print(line)
-    try:
-        Path("/output/entry.txt").write_text(line + "\n", encoding="utf-8")
-    except OSError:
-        pass
+    print(wilting_witness_statement)
 
 
 if __name__ == "__main__":
-    main()
+    deliver_the_accusation()
